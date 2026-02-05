@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mani 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(135deg,#ff6f91,#ff9671);
+  font-family:'Segoe UI',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+#playBtn {
+  padding: 12px 24px;
+  font-size: 18px;
+  background: baby pink;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.18);
+  padding:40px;
+  border-radius:30px;
+  text-align:center;
+  backdrop-filter:blur(12px);
+  box-shadow:0 12px 35px rgba(0,0,0,0.25);
+  max-width:420px;
+  animation:slideIn 0.8s ease;
+  position:relative;
+  z-index:1;
+}
+
+h1{font-size:32px;margin:10px 0;}
+p{font-size:19px;margin:14px 0;}
+
+button{
+  font-size:20px;
+  padding:12px 30px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+.yes{background:white;color:#ff4d6d;}
+.no{background:transparent;color:white;border:2px solid white;}
+
+/* image styling */
+img{
+  width:100%;
+  border-radius:18px;
+  margin-top:15px;
+  display:block;
+}
+
+@keyframes slideIn{
+  from{opacity:0;transform:translateX(40px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:float 6s infinite;
+  opacity:0.7;
+  pointer-events:none;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="lae-dooba.mp3" type="audio/mpeg">
+</audio>
+
+<button id="playBtn" onclick="playMusic()">Tap here baby 🎶</button>
+
+<script>
+  function playMusic() {
+    document.getElementById("bgMusic").play();
+    document.getElementById("playBtn").style.display = "none";
+  }
+</script>
+
+<div class="card" id="card">
+  <h1>Hello darling💖</h1>
+  <p>I have a tiny tiny question 🙈</p>
+  <h1>Will you be my Valentine? 🌹</h1>
+
+  <button type="button" class="yes" onclick="yesStep1(); event.stopPropagation();">YES 🥰</button>
+  <button type="button" class="no" onclick="noFlow(); event.stopPropagation();">NO 😳</button>
+</div>
+
+<script>
+let noCount=0;
+let musicStarted=false;
+let photoIndex=0;
+
+const photos=[
+ {src:"1.jpeg",text:"You holding me for the first time, it feels like a dream."},
+ {src:"2.jpeg",text:"Walking with you has created the most memorable moments of my life."},
+ {src:"3.jpeg",text:"You’re my favorite thought every day."},
+ {src:"4.jpeg",text:"I like you more than snacks 😄 — my first McD date, I LOVED IT."},
+ {src:"5.jpeg",text:"You make my heart feel full."},
+ {src:"6.jpeg",text:"I’m really happy you’re mine ❤️"},
+ {src:"7.jpeg",text:"You make me smile without even trying."},
+ {src:"8.jpeg",text:"Being with you feels safe and warm."},
+ {src:"9.jpeg",text:"You looking at me creates fairytale moments."},
+ {src:"10.jpeg",text:"Holding your hands like you're the last thing I can hold on to."},
+ {src:"11.jpeg",text:"My handsome man, getting more and more obsessed day by day."},
+ {src:"12.jpeg",text:"Love you darling ❤️"}
+];
+
+const music=document.getElementById("music");
+
+function startMusic(){
+ if(!musicStarted){
+   // Some browsers require user interaction to play audio; this function is called only after a user click
+   try {
+     music.volume=0.45;
+     music.play();
+   } catch(e){
+     // ignore play errors (browser policies) — user can interact again
+     console.warn("Could not autoplay music:", e);
+   }
+   musicStarted=true;
+ }
+}
+
+function noFlow(){
+ noCount++;
+ const c=document.getElementById("card");
+ if(noCount===1){
+  c.innerHTML=`<h1>Are you sure? 🥺</h1>
+  <p>I asked so sweetly though…</p>
+  <button type="button" class="yes" onclick="yesStep1(); event.stopPropagation();">Okay YES 💕</button>
+  <button type="button" class="no" onclick="noFlow(); event.stopPropagation();">Still no</button>`;
+ }
+ else if(noCount===2){
+  c.innerHTML=`<h1>You really don’t want to? 😔</h1>
+  <p>I was already smiling…</p>
+  <button type="button" class="yes" onclick="yesStep1(); event.stopPropagation();">Fine YES 💖</button>
+  <button type="button" class="no" onclick="noFlow(); event.stopPropagation();">No 😞</button>`;
+ }
+ else{
+  c.innerHTML=`<h1>Don’t you love me, Mani? 💔</h1>
+  <p>I’ll be extra good 🥹</p>
+  <button type="button" class="yes" onclick="yesStep1(); event.stopPropagation();">Okay YES ❤️</button>`;
+ }
+}
+
+function yesStep1(){
+ document.getElementById("card").innerHTML=`
+ <h1>Yayyy 🥹💖</h1>
+ <p>Thank you for choosing me.</p>
+ <button type="button" class="yes" onclick="yesStep2(); event.stopPropagation();">Next ➝</button>`;
+}
+
+function yesStep2(){
+ document.getElementById("card").innerHTML=`
+ <h1>I love you ❤️</h1>
+ <p>
+ I’m really thankful for you, Mani.  
+ Thank you for making me feel special.
+ </p>
+ <p>— your girl 💕</p>
+ <button type="button" class="yes" onclick="showPhoto(); event.stopPropagation();">Next ➝</button>`;
+}
+
+function showPhoto(){
+ const c=document.getElementById("card");
+ const current = photos[photoIndex];
+ c.innerHTML=`
+ <img src="${current.src}" alt="photo ${photoIndex+1}">
+ <p>${current.text}</p>
+ <button type="button" class="yes" onclick="nextPhoto(); event.stopPropagation();">Next ➝</button>`;
+}
+
+function nextPhoto(){
+ photoIndex++;
+ if(photoIndex<photos.length){
+  showPhoto();
+ }else{
+  document.getElementById("card").innerHTML=`
+  <h1>Come here 🫂💖</h1>
+  <p>
+  Thank you for being you.  
+  Thank you for choosing me.  
+  I’m really really grateful for us.
+  </p>
+  <p>Happy Valentine’s Day ❤️</p>
+  <p>— forever your girl 🥹</p>`;
+ }
+}
+
+// create floating hearts (non-interactive)
+for(let i=0;i<20;i++){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=(Math.random()*100)+"vw";
+ h.style.top=(Math.random()*100)+"vh";
+ h.style.animationDuration=(Math.random()*3+3)+"s";
+ h.style.fontSize=(12 + Math.random()*18) + "px";
+ document.body.appendChild(h);
+}
+
+// Start music on first user interaction (click/tap/keydown) and ensure it only runs once.
+// This avoids inline onclick on the card and ensures buttons can stop propagation.
+function onceStartMusic() {
+  startMusic();
+}
+['click','touchstart','keydown'].forEach(ev=>{
+  document.addEventListener(ev, onceStartMusic, { once: true, passive: true });
+});
+</script>
+
+</body>
+</html>
